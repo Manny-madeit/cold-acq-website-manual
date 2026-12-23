@@ -78,6 +78,16 @@ header{position:sticky;top:0;z-index:60;background:rgba(10,15,20,.9);backdrop-fi
 .vwrap{align-self:center;border:1px solid var(--line);border-radius:14px;overflow:hidden;
   background:#070C10;box-shadow:0 30px 70px -40px rgba(0,0,0,.95);line-height:0}
 .vsl{width:100%;height:auto;display:block;aspect-ratio:16/9;object-fit:cover;background:#070C10}
+.vsoon{aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;text-align:center;
+  background:radial-gradient(520px 300px at 50% 35%,rgba(34,211,238,.09),transparent 70%),#070C10;
+  border-style:dashed;border-color:rgba(34,211,238,.26)}
+.vsoonin{padding:var(--s3)}
+.vplay{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;
+  border-radius:50%;border:1px solid rgba(34,211,238,.4);color:var(--cyan);
+  background:rgba(34,211,238,.08);margin-bottom:var(--s2)}
+.vsoont{font-family:'Bricolage Grotesque';font-weight:700;font-size:19px;letter-spacing:-.025em;color:var(--ice)}
+.vsoons{margin-top:9px;font-size:14px;color:var(--slate-lt);max-width:36ch;margin-inline:auto;line-height:1.55}
+.vsoonb{margin-top:var(--s3)}
 /* centred qualifier block, mirrors coldacq.com */
 .qualblock{grid-column:1/-1;text-align:center;margin-bottom:var(--s2)}
 .qpill{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:100px;
@@ -497,10 +507,13 @@ footer{border-top:1px solid var(--line-soft);padding:var(--s5) 0 var(--s3);color
 
   </div>
 
-  <div class="vwrap">
-    <video class="vsl" controls preload="metadata" playsinline>
-      <source src="assets/Cold ACQ VSL.mp4" type="video/mp4">
-    </video>
+  <div class="vwrap vsoon">
+    <div class="vsoonin">
+      <span class="vplay" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+      <div class="vsoont">Walkthrough coming soon</div>
+      <div class="vsoons">A 2 minute look at how the engine is built, and what you keep at the end.</div>
+      <a href="#book" class="btn ghost vsoonb">Book a call instead</a>
+    </div>
   </div>
 </div>
 
