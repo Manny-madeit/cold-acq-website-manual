@@ -51,8 +51,13 @@ a{text-decoration:none;color:inherit}
 header{position:sticky;top:0;z-index:60;background:rgba(10,15,20,.9);backdrop-filter:blur(16px);
   border-bottom:1px solid var(--line-soft)}
 .nav{display:flex;align-items:center;justify-content:space-between;padding:13px 0;gap:var(--s3)}
-.logo{font-family:'Bricolage Grotesque';font-weight:800;font-size:21px;letter-spacing:-.045em}
-.logo span{color:var(--cyan)}
+.logo{display:inline-flex;align-items:center;gap:10px;font-family:'Bricolage Grotesque';
+  font-weight:800;font-size:21px;letter-spacing:-.045em;color:var(--ice)}
+.logomark{flex:none;display:block;transition:transform .5s var(--ease)}
+.logo:hover .logomark{transform:rotate(45deg)}
+.logo:focus-visible{outline:2px solid var(--cyan);outline-offset:4px;border-radius:6px}
+.logotype{line-height:1}
+.logo .cy{color:var(--cyan)}
 .nlinks{display:flex;gap:var(--s3);align-items:center}
 .nlinks a{font-size:14px;color:var(--slate-lt);transition:color .2s var(--ease)}
 .nlinks a:hover,.nlinks a:focus-visible{color:var(--ice);outline:none}
@@ -478,7 +483,18 @@ footer{border-top:1px solid var(--line-soft);padding:var(--s5) 0 var(--s3);color
 
 
 <header><div class="wrap nav">
-  <div class="logo">cold<span>acq</span></div>
+  <a class="logo" href="#top" aria-label="ColdACQ home">
+    <svg class="logomark" viewBox="0 0 64 64" width="26" height="26" aria-hidden="true">
+      <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#5EEAFF"/><stop offset=".55" stop-color="#22D3EE"/><stop offset="1" stop-color="#0E9FB8"/>
+      </linearGradient></defs>
+      <path fill="url(#lg)" d="M53.71 23.01L61.38 25.92L61.38 38.08L53.71 40.99L53.71 40.99L57.07 48.47L48.47 57.07L40.99 53.71L40.99 53.71L38.08 61.38L25.92 61.38L23.01 53.71L23.01 53.71L15.53 57.07L6.93 48.47L10.29 40.99L10.29 40.99L2.62 38.08L2.62 25.92L10.29 23.01L10.29 23.01L6.93 15.53L15.53 6.93L23.01 10.29L23.01 10.29L25.92 2.62L38.08 2.62L40.99 10.29L40.99 10.29L48.47 6.93L57.07 15.53L53.71 23.01Z"/>
+      <circle cx="32" cy="32" r="16.5" fill="#0A0F14"/>
+      <path d="M32 18.5 A13.5 13.5 0 0 1 32 45.5" fill="none" stroke="#F0F9FF" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="32" cy="32" r="5.2" fill="#F0F9FF"/>
+    </svg>
+    <span class="logotype">cold<span class="cy">acq</span></span>
+  </a>
   <div class="nlinks">
     <a href="#industries">Industries</a>
     <a href="#system">How it runs</a>
