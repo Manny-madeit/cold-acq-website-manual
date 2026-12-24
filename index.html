@@ -425,7 +425,8 @@ dl.meth dd{font-size:13.5px;color:#93A7BA;line-height:1.55;margin-top:3px}
 .pc .per{font-size:14px;color:var(--slate);margin-top:8px;font-family:'JetBrains Mono',monospace}
 .pc .btn.ghost{border-color:rgba(var(--ar),.45);color:var(--a)}
 .pc .btn.ghost:hover{border-color:var(--a);background:rgba(var(--ar),.1);color:var(--a)}
-.plus{margin-top:14px;padding-top:14px;border-top:1px solid rgba(var(--ar),.22);line-height:1.5}
+.plus{margin-top:14px;padding-top:14px;border-top:1px solid rgba(var(--ar),.22);line-height:1.5;
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}
 .plus .pl{font-size:13px;color:var(--slate);font-family:'JetBrains Mono',monospace}
 .plus .big{font-family:'Bricolage Grotesque';font-weight:800;font-size:26px;letter-spacing:-.035em;
   color:var(--a);display:inline-block;vertical-align:-2px;margin:0 3px}
@@ -458,7 +459,8 @@ footer{border-top:1px solid var(--line-soft);padding:var(--s5) 0 var(--s3);color
 .fcols{display:grid;grid-template-columns:1.4fr .8fr 1fr;gap:var(--s4);padding-bottom:var(--s4)}
 .flogo{display:flex;align-items:center;gap:10px;font-family:'Bricolage Grotesque';font-weight:800;
   font-size:21px;letter-spacing:-.04em;color:var(--ice)}
-.footmark{flex:none;display:block}
+.footmark{flex:none;display:block;will-change:transform}
+@media(prefers-reduced-motion:reduce){.footmark{transform:none!important}}
 .ftag{margin-top:9px;font-size:14.5px;color:var(--slate-lt);max-width:30ch}
 .fh{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.15em;text-transform:uppercase;
   color:var(--slate);margin-bottom:var(--s2)}
@@ -753,7 +755,7 @@ footer{border-top:1px solid var(--line-soft);padding:var(--s5) 0 var(--s3);color
       <div class="tag">40 Meetings Package · most take this</div>
       <div class="amt">$4,000</div>
       <div class="per">setup, 3 months</div>
-      <div class="plus"><span class="pl">then</span> <b class="big">$10,000</b> <span class="pl">for the 40 meetings</span></div>
+      <div class="plus"><span class="pl">plus</span> <b class="big">&#43;$10,000</b> <span class="pl">for the 40 meetings package</span></div>
       <div class="guar" style="margin-top:var(--s3)">If we do not deliver 40 meetings in 90 days, the $10,000 comes back in full.</div>
       <ul>
         <li>Full infrastructure build, 3 months</li>
@@ -768,7 +770,7 @@ footer{border-top:1px solid var(--line-soft);padding:var(--s5) 0 var(--s3);color
       <div class="tag">Pay on results</div>
       <div class="amt">$4,000</div>
       <div class="per">setup, 3 months</div>
-      <div class="plus"><span class="pl">plus</span> <b class="big">&#43;$300</b> <span class="pl">per meeting booked</span></div>
+      <div class="plus"><span class="pl">then</span> <b class="big">$300</b> <span class="pl">per meeting booked</span></div>
       <ul>
         <li>Same infrastructure build</li>
         <li>You only pay again when a meeting is booked</li>
@@ -942,18 +944,35 @@ const KB=[
   setInterval(push,2800);
 })();
 
-/* the cog is driven by the page: it turns as you scroll, and spins up on hover */
+/* the mark is driven by the page: it turns as you scroll, spins up on hover,
+   and every 10s it free-spins 3 turns on its own and eases to a stop */
 (()=>{
-  const m=document.querySelector('.logomark'), logo=document.querySelector('.logo');
+  const m=document.querySelector('.logomark'), f=document.querySelector('.footmark'), logo=document.querySelector('.logo');
   if(!m || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  let scrollDeg=0, spinDeg=0, hovering=false, raf=null;
-  const apply=()=>{m.style.transform='rotate('+(scrollDeg+spinDeg)+'deg)';};
+  let scrollDeg=0, spinDeg=0, autoDeg=0, footDeg=0, hovering=false, raf=null;
+  const apply=()=>{
+    m.style.transform='rotate('+(scrollDeg+spinDeg+autoDeg)+'deg)';
+    if(f) f.style.transform='rotate('+footDeg+'deg)';
+  };
   addEventListener('scroll',()=>{ scrollDeg=window.scrollY*0.22; apply(); },{passive:true});
   const tick=()=>{ if(!hovering){raf=null;return;} spinDeg+=2.4; apply(); raf=requestAnimationFrame(tick); };
   if(logo){
     logo.addEventListener('mouseenter',()=>{hovering=true; if(!raf) raf=requestAnimationFrame(tick);});
     logo.addEventListener('mouseleave',()=>{hovering=false;});
   }
+  const TURNS=1080, DUR=2600, ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+  let t0=null, from=0, fromFoot=0, running=false;
+  const run=ts=>{
+    if(t0===null) t0=ts;
+    const p=Math.min((ts-t0)/DUR,1), e=ease(p);
+    autoDeg=from+TURNS*e; footDeg=fromFoot+TURNS*e; apply();
+    if(p<1) requestAnimationFrame(run);
+    else { t0=null; from=autoDeg; fromFoot=footDeg; running=false; }
+  };
+  setInterval(()=>{
+    if(running || hovering || document.hidden) return;
+    running=true; t0=null; from=autoDeg; fromFoot=footDeg; requestAnimationFrame(run);
+  },10000);
   apply();
 })();
 
